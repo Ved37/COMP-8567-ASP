@@ -1,0 +1,92 @@
+Things after a file name
+& (4)- bg process
+| (4)- piping --reset count 
+~ (4)- reverse piping --reset count
+
+in between two files
++ - append both contents  (requires only 2 text files)
+++ (5)-multiple file concatenation
+< - input redirection
+> - output redirection
+>> - output redirection to a text file with append
+; (3)-sequential execution
+-----combination ----------(3)
+&& - conditional and execution 
+|| - conditional OR execution
+
+before file names
+# (4) - count number of words --only one time and then all file names ✅ (is_a_file)
+
+
+>=
+1 and <=5
+
+
+input-> split -> check length 
+
+working on right now:
+checking if it is a file or not
+
+
+// Handle special characters
+    if (special_char != NULL) {
+        printf("Special operator detected: %s\n", special_char);
+        
+        // Check for combined && and || operators
+        if (strstr(special_char, "&&") != NULL && strstr(special_char, "||") != NULL) {
+            printf("Combined logical operators detected\n");
+        }
+        // Check individual operators
+        else if (strcmp(special_char, "&&") == 0) {
+            printf("Logical AND detected\n");
+        }
+        else if (strcmp(special_char, "||") == 0) {
+            printf("Logical OR detected\n");
+        }
+        else if (strcmp(special_char, "++") == 0) {
+            printf("Increment operator detected\n");
+        }
+        else if (strcmp(special_char, ">>") == 0) {
+            printf("Append redirection detected\n");
+        }
+        else {
+            // Handle single character operators
+            switch(special_char[0]) {
+                case '&':
+                    printf("Background process detected\n");
+                    break;
+                case '|':
+                    printf("Pipe detected\n");
+                    break;
+                case '~':
+                    printf("Tilde operator detected\n");
+                    break;
+                case '+':
+                    printf("Plus operator detected\n");
+                    break;
+                case '<':
+                    printf("Input redirection detected\n");
+                    break;
+                case '>':
+                    printf("Output redirection detected\n");
+                    break;
+                case ';':
+                    printf("Command separator detected\n");
+                    break;
+                case '#':
+                    printf("Comment detected\n");
+                    break;
+                default:
+                    printf("Unknown operator: %s\n", special_char);
+                    break;
+            }
+        }
+    } else {
+        printf("No special character detected\n");
+    }
+    
+    // Remember to free memory when done
+    if (special_char != NULL) {
+        free(special_char);
+        special_char = NULL;
+    }

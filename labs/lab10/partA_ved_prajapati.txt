@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#get the numeber of arguments by user
+arg_c=$#
+#if no arguments given then exit
+if [ $arg_c -eq 0 ]; then
+        echo "You have to give at lease 1 argument"
+        exit 1
+fi
+#until loop from arg_c to 0
+until [ $arg_c -eq 0 ]; do
+        eval "temp=\$$arg_c"
+        echo $temp
+        arg_c=$(($arg_c-1))
+done

@@ -1,0 +1,76 @@
+Create a mini bash program in c with the following things
+
+take user input by running in infinite loop, and execute commands
+
+also make this mandatory functions 
+1. split_inp where the user inputs get split into array of strings based on strings and special characters, we need to take care of some things here like file name should be considered as one like "sample.txt"
+and also execution thing "./sample" should be considered as one.
+No mix match of special characters can be used with some exception like "||" and "&&" can be used together 
+
+2. check_length - here we need to check if the length of the args is valid or not. Everything has a different length to check so you can make a function that ships to other fucntions and can check according to their requirements.
+normal arguments should be >=1 and <=5 and some exceptions for special characters and other requirements are specified at the end where all the special characters are defined, so make this according to it.
+
+3. execute_command - where commands are executed and where the fork thing happens
+
+You can create functions for each special character and more of your functions and also helping functions 
+
+special characters to work with, each have their examples so it will be easy for you to understand
+they are:
+
+Things after a file name
+& - create backgound process  (up to 4 background processes should be concurrently created)
+	mbash25$ ./exbg & //creates one background process
+	mbash25$ exbg & //creates one background process
+	mbash25$ exbg & exbg & //creates two background processes
+	mbash25$ ./exbg & ./exbg & ./exbg &./exbg & //creates 4 background processes
+
+| - piping (up to 4 operations only)
+	mbash25$ ls -l -t -a|grep *.txt|wc| wc -w 
+~ - reverse piping --reset count (up to 4 operations only)
+	mbash25$ wc -w ~ wc ~ ls -1 should transfer the output of ls -1 -> wc-> wc-w -> stdout
+
+
+in between two files
++ - append both contents  (requires only 2 text files)
+	mbash25$ sample1.txt + sample2.txt should append the contents of sample2.txt to sample1.txt and append the contents of sample1.txt 	to sample2.txt (and save both the files) 
+
+++ - multiple file concatenation (up to 5 operations)
+	mbash25$ sample1.txt ++ sample2.txt ++ temp1.txt ++ temp2.txt
+ 	// Files must be concatenated in the order in which they are listed and
+	the final result is sent to stdout
+< - input redirection (obviously only one operation can be done here)
+	mbash25$ grep Windsor < sample.txt 
+> - output redirection (obviously only one operation can be done here)
+	mbash25$ ls -1 > dirlist.txt
+>> - output redirection to a text file with append (obviously only one operation can be done here)
+	mbash25$ ls -1 >> dirlist.txt 
+; -sequential execution (up to 4 commmands allowed)
+	mbash25$ date ;pwd ;ls -l – t -a
+
+-----combination ----------
+(up to 4 conditional operations should be operated even if mixed)
+&& - conditional and execution 
+	mbash25$ ex1 && ex2 && ex3 && ex4
+|| - conditional OR execution
+	mbash25$ ex1 && ex2 && ex3 && ex4
+	
+	can also be like  c1 && c2 || c3 && c4 
+
+before file names
+# - count number of words --only one time and then all file names (up to 4 files only)
+	mbash25$ # sample1.txt
+	25 //should output the number of words in sample1.txt 
+
+	mbash25$ # sample1.txt sample2.txt sample3.txt sample4.txt
+	25
+	40
+	55
+	100
+	//should output the number of words in all the four files
+
+Things to keep in mind
+include comments wherever necessary
+please provide appropriate error messages also
+You cannot use the system() library function
+it should beat the MOSS Plagiarism Detection
+

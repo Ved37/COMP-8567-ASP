@@ -1,0 +1,139 @@
+lab4
+Part A: write a C program with two fork() system calls to create 3 descendatns and perform the following operations.   //you need to use the wait system call
+ -From each of the processes, you need to print its PID and PPID.You also need to print if the process is MAIN, CHILD1, CHILD2 or GRAND CHILD   (EX:- This is the MAIN process with PID= "" and PPID ="")
+-Main waits for either child1 or child2 to complete execution and prints "Main resumed execution and was waiting for (print the return value of wait());
+-Child1 waits for the grand child process to complete execution and prints "Child 1 resumed execution and was waiting for (print the return value of wait());
+
+  Part B:
+write a C program with two fork() system calls to create 3 descendants and perform the following operations:
+-before invoking the fork() system calls,create a new file called new.txt can open it in the RD_WR mode
+-Make sure that only child 2 and grandchild process write the following into new.txt
+- Main process writes "Hello from child 2"
+- Main process write writes "Hello from grand child"
+
+
+give me well commented code for this both the part
+
+
+lab5
+Write c program to perform the following
+- using two fork system calls, create 3 descendants from main()
+- use waitpid() in C1 to specifically wait for the grandchild1(GC1) process. print"C1 is waiting for GC1")
+- in C2, invoke another fork() to create GC2
+     - use waitpid() in C2 to specifically wait for the grandchild2 (GC2) process
+     - print "C2 waiting forGC2"
+- within process GC1 print "GC1 will now differenciate", change PWD to ~/chapter5/GC1 and differenciate GC with ls -l ~/chapter5/GC1 using execvp()
+- within process GC2 print "GC2 will now differenciate", change PWD to ~/chapter5/GC2 and differenciate GC1 with pwd using execvp()
+- After C2 emerges from waiting, print the return value of waitpid() and also the exit status of GC2 using the macros (WIFEXITED/WIFSIGNALED etc.)
+
+lab6
+Write a C program with an infinite loop (with 1 second interval) that prints the following two statements continuously:
+
+"Entering CTRL-C only once will not work, you need to enter it twice within a 5 second interval"
+
+Entering CTRL-C only once should NOT terminate this program.
+
+The program should terminate only upon entering two successive CTRL-C within a time interval of 5 seconds.
+
+If you press ctrl-c once, the program should not terminate and should terminate only upon pressing ctrl-c once again in <= 5 seconds
+
+If the second ctrl-c is pressed after 5 seconds, it must be treated as the first ctrl-c (program should not terminate) and should terminate only if another ctrl-c is pressed in <= 5 seconds thereafter
+
+Note: The solution can possibly be implemented using multiple approaches
+
+lab7
+Write a C program with an infinite loop (with 1 second interval) that prints the following two statements continuously:
+
+"Entering CTRL-C only once will not work, you need to enter it twice within a 5 second interval"
+
+Entering CTRL-C only once should NOT terminate this program.
+
+The program should terminate only upon entering two successive CTRL-C within a time interval of 5 seconds.
+
+If you press ctrl-c once, the program should not terminate and should terminate only upon pressing ctrl-c once again in <= 5 seconds
+
+If the second ctrl-c is pressed after 5 seconds, it must be treated as the first ctrl-c (program should not terminate) and should terminate only if another ctrl-c is pressed in <= 5 seconds thereafter
+
+Note: The solution can possibly be implemented using multiple approaches
+
+Submission:
+
+Fname_Lname_SID.c
+
+lab8
+Write a C program with two consecutive fork() statements such that:
+
+Main creates C1 and C2 and thereafter immediately sends a SIGSTOP to itself
+
+C1 creates GC and immediately sends SIGSTOP to itself
+
+C2 immediately sends SIGSTOP to itself
+
+GC further invokes another fork to create its child (GGC) and immediately sends SIGSTOP to itself
+
+GGC sleeps for 5 seconds
+
+At this stage, Main, C1, C2, GC are stopped, and GGC is currently sleeping for 5 seconds
+
+After 5 seconds, implement a mechanism wherein the following statements are printed in this particular order with gaps of 2 seconds (You must use SIGCONT and the kill() system call):
+
+"This is from GGC and this is my PID and PPID" (GGC pauses)
+
+"This is from GC and this is my PID and PPID" (GC pauses)
+
+"This is from C1 and this is my PID and PPID" (C1 pauses)
+
+"This is from C2 and this is my PID and PPID" (C2 pauses)
+
+"This is from Main and this is my PID and PPID" (Main pauses)
+
+lab9
+/*Part A:
+write a bash script using appropriate file option to perform the following operation: Assume check list is present in your
+PWD
+
+Check if you have the write permission on check.txt
+    if so, check if the size of check.txt is > 0
+        if so, write "the size of check.txt is >  0, the output of ls will now be appended" to check.txt and append the output of ls to check.txt
+    else if the size of check.txt = 0
+        write "the size of check.txt = 0 , the output of ls will now be newly added" to check.txt and add the output of ls to check.txt
+ 
+
+if you do not have write permission on check.txt
+    Grant the write permission to check .txt and write "write permission has been granted" into check.txt
+
+
+Part B:
+Write a bash script that display the total number of files of a particular extension (.c, .txt, .pdf, etc) within any given directory.
+The path of the directory and the file extension are passed as command line arguments to the script.
+path  can be absolute/relative path.
+if $2 is not provided, it should count the overall number of files/subdirectories in the given directory.
+
+
+lab10
+// write a shell scriipt  that prints teh input arguments of a script in the reverse order, using "until" // it is mandorty to use
+
+// write a c program to implement the following (you wil observe a uniques behaviour when you try to fork() from a thread)
+    // 1. create a thread functions, func1 and func2 that prints the following message in the interval of one second: "this is thread(print thread_id) from process (print process id)",
+    // 2. in main create two threads t1 and t2 with func1 and func2. Immediately after creating these two threads, make sure the main thread exits as a thread (// the process still alive with the remaaining two threads t1 and t2),
+    // 3. Func1 after 10 seconds invokes the fork() system call.
+        // Observe the output from both the parent and the child processess
+        // After 30 seconds, Func1 in the parent process process should kill the child process using kill() and SIGKILL(),
+        // Observe the output and include your overall observation as comments at the end of the program in PART B under: // OBSERVATION
+lab11
+Declare two global integer variables num1=300 and num2=500
+Create a thread func􀆟on decrement() that:
+ Decrements the global variable num1 by 10 only if the thread was created in the
+detached mode and prints the thread ID.
+ Decrements the global variable num2 by 20 only if the thread was created in the
+joinable mode
+ Both num1 and num2 must be protected by a mutex lock.
+Main:
+ create a loop that alternately creates 6 threads, each in the joinable and the detached
+state (12 threads in total) using the func􀆟on decrement()
+ main() must wait for the threads that are created in the joinable state using pthread_join()
+ main() must not wait for the threads that are created in the detached state
+ The thread a􀆩ribute must be set appropriately to create threads in detached and joinable
+states.
+ The final value of num1 and num2 must also be printed from the main using an appropriate
+message
